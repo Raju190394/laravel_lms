@@ -23,7 +23,6 @@ class UserUpdateRequest extends FormRequest{
         // dd($this);
         return [
             'first_name' => 'required',
-            'branch_id' =>'required',
             'email' =>'required|email|unique:users,email,'.$request->id.",id",
             'phone' =>'required|unique:users,phone,'.$request->id.",id",
             'gender' =>'required',

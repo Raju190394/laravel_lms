@@ -22,25 +22,23 @@ class UserController extends Controller {
         return $this->service->indexList($request);
     }
     public function create(){
-        // $response['branches'] = $this->service->branches();
-        return view('admin.user.create');
+        return view('admin.user.create',$response);
     }
     public function store(UserStoreRequest $request){
         $data = $this->service->store($request); 
-        return redirect()->route('admin.doctor.index')->withSuccess('The doctor has been successfully created.');
+        return redirect()->route('admin.user.index')->withSuccess('The user has been successfully created.');
     }
     public function delete(Request $request){
         $data = $this->service->delete($request);
-        return redirect()->route('admin.doctor.index')->withSuccess('The doctor has been successfully deleted.'); 
+        return redirect()->route('admin.user.index')->withSuccess('The user has been successfully deleted.'); 
     }
     public function edit(Request $request){
         $response['data'] = $this->service->getSingleData($request);
-        $response['branches'] = $this->service->branches();
         return view('admin.user.edit',$response);
     }
     public function update(UserUpdateRequest $request){
         $data = $this->service->update($request); 
-        return redirect()->route('admin.doctor.index')->withSuccess('The doctor’s information has been successfully updated.');
+        return redirect()->route('admin.user.index')->withSuccess('The user’s information has been successfully updated.');
     }
     
     public function profileEdit(Request $request){

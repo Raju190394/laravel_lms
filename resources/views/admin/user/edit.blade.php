@@ -6,12 +6,12 @@
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1>Doctor</h1>
+                    <h1>User</h1>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Home</a></li>
-                        <li class="breadcrumb-item active">Edit Doctor</li>
+                        <li class="breadcrumb-item active">Edit User</li>
                     </ol>
                 </div>
             </div>
@@ -24,9 +24,9 @@
             <!-- SELECT2 EXAMPLE -->
             <div class="card card-default">
                 <div class="card-header">
-                    <h3 class="card-title">Edit Doctor</h3>
+                    <h3 class="card-title">Edit User</h3>
                 </div>
-                <form action="{{route('admin.doctor.update')}}" method="post" enctype="multipart/form-data">
+                <form action="{{route('admin.user.update')}}" method="post" enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" name="id" value="{{$data->id}}">
                     <div class="card-body">
@@ -49,34 +49,6 @@
                                     @if ($errors->has('last_name'))
                                         <span class="invalid-feedback d-block">
                                         {{ $errors->first('last_name') }}
-                                        </span>
-                                    @endif
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="exampleInputEmail1">Title</label>
-                                    <input type="text" name="title" class="form-control" placeholder="Enter title" value="{{$data->title}}">
-                                    @if ($errors->has('title'))
-                                        <span class="invalid-feedback d-block">
-                                        {{ $errors->first('title') }}
-                                        </span>
-                                    @endif
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="exampleInputEmail1">Branch Name</label>
-                                    <select name="branch_id" class="form-control select2" style="width: 100%;">
-                                        @foreach($branches as $branch)
-                                        <option value="{{$branch->id}}" {{$data->branch_id == $branch->id ? 'selected' : ''}}>{{$branch->name}}</option>
-                                        @endforeach
-                                    </select>
-                                    @if ($errors->has('branch_id'))
-                                        <span class="invalid-feedback d-block">
-                                        {{ $errors->first('branch_id') }}
                                         </span>
                                     @endif
                                 </div>

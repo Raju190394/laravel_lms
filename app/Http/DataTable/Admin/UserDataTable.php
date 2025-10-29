@@ -60,7 +60,7 @@ class UserDataTable  {
             ->addColumn('action', function ($queue) {
                 $parameter = $queue->id;
                 return '
-                    <a href="' . route('admin.doctor.edit', ['id' => $parameter]) . '" class="" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"><i class="fas fa-edit text-muted"></i></a>
+                    <a href="' . route('admin.user.edit', ['id' => $parameter]) . '" class="" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"><i class="fas fa-edit text-muted"></i></a>
                     <a href="javascript:void(0)" class="ml-1" onClick="deleteUser(' . $parameter . ')" data-id="' . $parameter . '" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"><i class="fas fa-trash text-danger"></i></a>
                     ';
             })

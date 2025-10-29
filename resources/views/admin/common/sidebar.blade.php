@@ -1,7 +1,7 @@
 <?php
 $page_url = $_SERVER['REQUEST_URI'];
 $general_setting = App\Models\GeneralSettings::where('status', 1)->first();
-// $stage_data = App\Models\MasterProductStage::where('status', 1)->get();
+$stage_data = App\Models\MasterProductStage::where('status', 1)->get();
 ?>
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
@@ -29,37 +29,73 @@ $general_setting = App\Models\GeneralSettings::where('status', 1)->first();
                         </a>
                     </li>
 
-                    
                     <li class="nav-item">
-                        <a href="{{ route('admin.user.create') }}"
-                            class="{{ str_contains($page_url, 'admin/user') ? 'nav-link active' : 'nav-link' }}"
+                        <a href="{{ route('admin.purchase_order.index') }}"
+                            class="{{ str_contains($page_url, 'admin/purchase-order') ? 'nav-link active' : 'nav-link' }}"
                             style="position:static;">
                             <i class="nav-icon fas fa-store"></i>
-                            <p>User</p>
+                            <p>Purchase Order</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.fabric_receipt.index') }}"
+                            class="{{ str_contains($page_url, 'admin/fabric-receipt') ? 'nav-link active' : 'nav-link' }}"
+                            style="position:static;">
+                            <i class="nav-icon fas fa-receipt"></i>
+                            <p>Fabric Receipt</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.stock.index') }}"
+                            class="{{ str_contains($page_url, 'admin/stock') ? 'nav-link active' : 'nav-link' }}"
+                            style="position:static;">
+                            <i class="nav-icon fas fa-store"></i>
+                            <p>Fabric Stock</p>
                         </a>
                     </li>
 
-                    {{-- <li class="nav-item">
-                        <a href=""
-                            class="{{ str_contains($page_url, 'admin/user') ? 'nav-link active' : 'nav-link' }}"
-                            style="position:static;">
-                            <i class="nav-icon fas fa-store"></i>
-                            <p>User</p>
-                        </a>
-                    </li> --}}
-                   
-                   
-                    {{-- @foreach($stage_data as $stage)
-                    
                     <li class="nav-item">
-                        <a href="{{ route('admin.order_stages.index',['stage_id' => $stage->id]) }}"
-                             class="{{ str_contains(strtolower($page_url), 'admin/' . strtolower($stage->name)) ? 'nav-link active' : 'nav-link' }}"
+                        <a href="{{ route('admin.sales_order.create') }}"
+                            class="{{ str_contains($page_url, 'admin/sales-order') ? 'nav-link active' : 'nav-link' }}"
                             style="position:static;">
-                            <i class="nav-icon fas fa-store"></i>
-                            <p>{{$stage->name}}</p>
+                            <i class="nav-icon fas fa-shopping-cart"></i>
+                            <p>Sales Order</p>
                         </a>
                     </li>
-                    @endforeach --}}
+                    <li class="nav-item">
+                        <a href="{{ route('admin.product_order.index') }}"
+                            class="{{ str_contains($page_url, 'admin/production-order') ? 'nav-link active' : 'nav-link' }}"
+                            style="position:static;">
+                            <i class="nav-icon fas fa-industry"></i>
+                            <p>Production</p>
+                        </a>
+                    </li>
+                    <li class="{{ str_contains($page_url, 'admin/order_stages') ? 'nav-item menu-open' : 'nav-item' }}">
+                        <a href="#"
+                            class="{{ str_contains($page_url, 'admin/order_stages') ? 'nav-link active' : 'nav-link' }}">
+                            <i class="nav-icon fas fa-cube"></i>
+                            <p>
+                                Stages
+                                <i class="right fas fa-angle-left"></i>
+                            </p>
+                        </a>
+                        
+                        <ul class="nav nav-treeview">
+                            @foreach($stage_data as $stage)
+                                
+                            <li class="nav-item">
+                                <a href="{{ route('admin.order_stages.index',['stage_id' => $stage->id]) }}"
+                                    class="{{ str_contains(strtolower($page_url), 'admin/order_stages') &&  (request('stage_id') == $stage->id)  ? 'nav-link active' : 'nav-link' }}"
+                                    >
+                                    <!-- <i class="nav-icon fas fa-store"></i> -->
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>{{$stage->name}}</p>
+                                </a>
+                            </li>
+
+                            @endforeach
+                        </ul>
+                    </li>
                     <!-- Master Settings (Dropdown) -->
                     <li class="{{ str_contains($page_url, 'admin/master') ? 'nav-item menu-open' : 'nav-item' }}">
                         <a href="#"
@@ -72,6 +108,118 @@ $general_setting = App\Models\GeneralSettings::where('status', 1)->first();
                         </a>
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
+                                <a href="{{ route('admin.master.item.index') }}"
+                                    class="{{ str_contains($page_url, 'admin/master/item') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Items</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('admin.master.fabric_dye.index') }}"
+                                    class="{{ str_contains($page_url, 'admin/master/fabric_dye') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Fabric Dye</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="{{ route('admin.master.fabric_composition.index') }}"
+                                    class="{{ str_contains($page_url, 'admin/master/fabric_composition') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Fabric Composition</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('admin.master.fabric_gsm.index') }}"
+                                    class="{{ str_contains($page_url, 'admin/master/fabric_gsm') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Fabric GSM</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('admin.master.fabric_weave.index') }}"
+                                    class="{{ str_contains($page_url, 'admin/master/fabric_weave') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Fabric Weave</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('admin.master.fabric_width.index') }}"
+                                    class="{{ str_contains($page_url, 'admin/master/fabric_width') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Fabric Width</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="{{ route('admin.master.fabric.index') }}"
+                                    class="{{ $page_url === '/admin/master/fabric' || str_starts_with($page_url, '/admin/master/fabric/') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Fabric</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="{{ route('admin.master.vendor.index') }}"
+                                    class="{{ str_contains($page_url, 'admin/master/vendors') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Vendors</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('admin.master.size-measurement.index') }}"
+                                    class="{{ str_contains($page_url, 'admin/master/size-measurement') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Product Size</p>
+                                </a>
+                            </li>
+
+
+                            <li class="nav-item">
+                                <a href="{{ route('admin.master.colors.index') }}"
+                                    class="{{ str_contains($page_url, 'admin/master/colors') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Product Color</p>
+                                </a>
+                            </li>
+                            <!-- <li class="nav-item">
+                                <a href="{{ route('admin.master.designs.index') }}"
+                                    class="{{ str_contains($page_url, 'admin/master/designs') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Garment Designs</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('admin.master.materials.index') }}"
+                                    class="{{ str_contains($page_url, 'admin/master/materials') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Garment Material</p>
+                                </a>
+                            </li> -->
+                            <li class="nav-item">
+                                <a href="{{ route('admin.master.product_stage.index') }}"
+                                    class="{{ str_contains($page_url, 'admin/master/product-stage') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Production Stages</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="{{ route('admin.master.production-goods.index') }}"
+                                    class="{{ str_contains($page_url, 'admin/master/product/') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Products</p>
+                                </a>
+                            </li>
+                            
+                            <!-- General Settings -->
+                            <!-- <li class="nav-item">
+                                <a href="{{ route('admin.settings.edit') }}" class="{{ str_contains($page_url, 'admin/master/setting') ? 'nav-link active' : 'nav-link' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>General Settings</p>
+                                </a>
+                            </li> -->
+                            <li class="nav-item">
                                 <a href="{{ route('admin.master.customer.index') }}"
                                     class="{{ str_contains($page_url, 'admin/master/customers') ? 'nav-link active' : 'nav-link' }}">
                                     <i class="far fa-circle nav-icon"></i>
@@ -79,6 +227,15 @@ $general_setting = App\Models\GeneralSettings::where('status', 1)->first();
                                 </a>
                             </li>
                         </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{{ route('admin.user.index') }}"
+                            class="{{ str_contains($page_url, 'admin/user') ? 'nav-link active' : 'nav-link' }}"
+                            style="position:static;">
+                            <i class="nav-icon fas fa-industry"></i>
+                            <p>Users</p>
+                        </a>
                     </li>
 
                     <!-- Logout -->

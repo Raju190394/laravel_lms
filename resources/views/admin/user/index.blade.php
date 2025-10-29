@@ -6,12 +6,12 @@
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1>Manage Doctors</h1>
+                    <h1>Manage Users</h1>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Home</a></li>
-                        <li class="breadcrumb-item active">Manage Doctors</li>
+                        <li class="breadcrumb-item active">Manage Users</li>
                     </ol>
                 </div>
             </div>
@@ -25,10 +25,10 @@
             <div class="card card-default">
                 <div class="row" >
                     <div class="col-9 card-header">
-                        <h3 class="card-title">Manage Doctors</h3>
+                        <h3 class="card-title">Manage Users</h3>
                     </div>
                     <div class="col-3 card-header">
-                        <a href="{{route('admin.doctor.create')}}" class="btn btn-primary " style=" float: right; width: max-content;">Add Doctor</a>
+                        <a href="{{route('admin.user.create')}}" class="btn btn-primary " style=" float: right; width: max-content;">Add User</a>
                     </div>
                 </div>
                 <div class="card-body table-responsive">
@@ -44,9 +44,7 @@
                         <td>
                             <input type="text" class="form-control" name="last_name" id="last_name" autocomplete="off">
                         </td>
-                        <td>
-                            <input type="text" class="form-control" name="title" id="title" autocomplete="off">
-                        </td>
+                        
                         <td>
                             <input type="text" class="form-control" name="phone" id="phone" autocomplete="off">
                         </td>
@@ -69,7 +67,6 @@
                     <th>ID</th>
                     <th>Name</th>
                     <th>Last Name</th>
-                    <th>Title</th>
                     <th>Phone</th>
                     <th>Image</th>
                     <th>Status</th>
@@ -105,14 +102,13 @@
             lengthMenu: [[25, 100, -1], [25, 100, "All"]],
             "pageLength":25,
             ajax: {
-                url: '{!! route('admin.doctor.indexList') !!}',
+                url: '{!! route('admin.user.indexList') !!}',
                 data: function (d) {
                     d.id = $('#id').val();
                     d.first_name = $('#first_name').val();
                     d.role_id = $('#role_id').val();
 					d.status = $('#status').val();
 					d.last_name = $('#last_name').val();
-					d.title = $('#title').val();
 					d.phone = $('#phone').val();
                 },
                 orderable: false
@@ -121,7 +117,6 @@
                 {data: 'DT_RowIndex', name: 'id'},
                 {data: 'name', name: 'name'},
                 {data: 'last_name', name: 'last_name'},
-                {data: 'title', name: 'title'},
                 {data: 'phone', name: 'phone'},
                 {data: 'image', name: 'image',
                 render: function(data, type, full, meta){
@@ -153,10 +148,7 @@
             oTable.draw();
             e.preventDefault();
         });
-        $('#title').on('keyup', function (e) {
-            oTable.draw();
-            e.preventDefault();
-        });
+       
         $('#phone').on('keyup', function (e) {
             oTable.draw();
             e.preventDefault();
@@ -189,7 +181,7 @@
         }).then((result) => {
             if (result.isConfirmed) {
                 // If user confirms, trigger the delete route
-                window.location.href = "{{ route('admin.doctor.delete', ['id' => '']) }}" + id;
+                window.location.href = "{{ route('admin.user.delete', ['id' => '']) }}" + id;
             }
         });
     }

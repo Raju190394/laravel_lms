@@ -6,12 +6,12 @@
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1>User</h1>
+                    <h1>Doctor</h1>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Home</a></li>
-                        <li class="breadcrumb-item active">Create User</li>
+                        <li class="breadcrumb-item active">Create Doctor</li>
                     </ol>
                 </div>
             </div>
@@ -24,9 +24,9 @@
             <!-- SELECT2 EXAMPLE -->
             <div class="card card-default">
                 <div class="card-header">
-                    <h3 class="card-title">Create User</h3>
+                    <h3 class="card-title">Create Doctor</h3>
                 </div>
-                <form action="{{route('admin.user.store')}}" method="post" enctype="multipart/form-data">
+                <form action="{{route('admin.doctor.store')}}" method="post" enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
                         <div class="row">
@@ -59,6 +59,22 @@
                                     @if ($errors->has('title'))
                                         <span class="invalid-feedback d-block">
                                         {{ $errors->first('title') }}
+                                        </span>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="exampleInputEmail1">Branch Name</label>
+                                    <select name="branch_id" class="form-control select2" style="width: 100%;">
+                                        @foreach($branches as $branch)
+                                        <option value="{{$branch->id}}" {{old('branch_id') == $branch->id ? 'selected' : ''}}>{{$branch->name}}</option>
+                                        @endforeach
+                                    </select>
+                                    @if ($errors->has('branch_id'))
+                                        <span class="invalid-feedback d-block">
+                                        {{ $errors->first('branch_id') }}
                                         </span>
                                     @endif
                                 </div>

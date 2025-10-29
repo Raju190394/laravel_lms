@@ -7,7 +7,6 @@ use Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Http\DataTable\Admin\UserDataTable as DataTable;
 use App\Models\User;
-// use App\Models\Branch;
 
 class UserService {
     public function __construct(
@@ -38,13 +37,11 @@ class UserService {
         $save_data = new User;
         $save_data->first_name = $request->first_name;
         $save_data->last_name = $request->last_name;
-        $save_data->title = $request->title;
         $save_data->email = $request->email;
         $save_data->phone = $request->phone;
         $save_data->password = Hash::make($request->input('password')); 
         $save_data->image = $imgName;
         $save_data->gender = $request->gender;
-        // $save_data->branch_id = $request->branch_id;
         $save_data->address = $request->address;
         $save_data->role_id = $request->role_id;
         $save_data->status = $request->status;
@@ -70,6 +67,7 @@ class UserService {
     }
     public function update(Request $request){
         $update_data = User::find($request->id);
+        
         if($request->file('image')){
             $oldImageName = $update_data->getRawOriginal('image');
             if ($oldImageName) {
@@ -87,11 +85,9 @@ class UserService {
         }
         $update_data->first_name = $request->first_name;
         $update_data->last_name = $request->last_name;
-        $update_data->title = $request->title;
         $update_data->email = $request->email;
         $update_data->phone = $request->phone;
         $update_data->gender = $request->gender;
-        // $update_data->branch_id = $request->branch_id;
         $update_data->address = $request->address;
         $update_data->role_id = $request->role_id;
         $update_data->status = $request->status;
@@ -107,10 +103,7 @@ class UserService {
         $data = User::first();
         return $data;
     }
-    // public function branches(){
-    //     $data = Branch::where('status',1)->get();
-    //     return $data;
-    // }
+    
     public function adminUpdate(Request $request){
         $update_data = User::find($request->id);
         if($request->file('image')){
