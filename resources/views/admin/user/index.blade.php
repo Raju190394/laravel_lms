@@ -61,6 +61,21 @@
                         </select>
                         </td>
                         <td>
+							<?php 
+							$roles = [
+                                100 => 'Admin',
+                                200 => 'User',
+                                300 => 'Manager'
+                            ];
+							?>
+                            <select class="form-control" name="role_id" id="role_id">
+                                <option value="">ALL Roles</option>
+								@foreach($roles as $role_code => $role)
+									<option value="{{$role_code}}">{{$role}}</option>
+								@endforeach
+                            </select>
+                        </td>
+                        <td>
                         </td>
                     </tr>
                   <tr>
@@ -70,6 +85,7 @@
                     <th>Phone</th>
                     <th>Image</th>
                     <th>Status</th>
+                    <th>Role</th>
                     <th>Action</th>
                   </tr>
                   </thead>
@@ -124,6 +140,7 @@
                  }
                 },
                 {data: 'status', name: 'status'},
+                {data: 'role_id', name: 'role_id'},
                 {data: 'action', name: 'action', searchable: false}
             ],
             dom: 'lBfrtip',

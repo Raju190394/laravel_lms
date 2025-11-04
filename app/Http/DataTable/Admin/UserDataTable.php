@@ -50,7 +50,12 @@ class UserDataTable  {
             })
             ->editColumn('role_id', function ($queue) {
                 $role_id = $queue->role_id;
-                return ($role_id == 2) ? 'Staff' : 'User';
+                $roles = [
+                        100 => 'Admin',
+                        200 => 'User',
+                        300 => 'Manager'
+                    ];
+                return (isset($roles[$role_id])) ? $roles[$role_id] : 'User';
             })
             
             ->editColumn('status', function ($queue) {
